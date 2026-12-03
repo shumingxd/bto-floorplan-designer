@@ -69,7 +69,8 @@ DIM   0 -500 3200 -500    # dimension: from (x1,y1) across to (x2,y2)
 ```
 
 See [`plan1.txt`](plan1.txt) and [`plan2.txt`](plan2.txt) for full examples,
-and the project report for the complete feature reference.
+and [`Report.pdf`](Report.pdf) for the complete feature reference, data file
+syntax and design notes (student ID redacted).
 
 ## Project constraints (as set by the brief)
 

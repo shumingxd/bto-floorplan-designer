@@ -1,0 +1,171 @@
+# Floor plan data file
+# Each line: feature label, then its values (mm), separated by spaces.
+TITLE 5-ROOM_IMPROVED_FLAT
+# --- Stage 1: structural walls and columns ---
+# kitchen L-shaped wall (left side and top)
+SWALL 1400 10850 200 3250
+SWALL 1600 13850 1400 250
+# refuse chute (hollow box)
+SWALL 3000 13500 1150 200
+SWALL 3000 14300 1150 200
+SWALL 3000 13700 200 600
+SWALL 3950 13700 200 600
+# store top wall
+SWALL 0 10850 1400 200
+# columns / short structural walls
+SWALL 3800 10850 850 250
+SWALL 7000 10850 200 850
+SWALL 0 8750 200 150
+SWALL 0 6550 200 1350
+SWALL 2500 7600 1550 200
+SWALL 7000 7600 1500 200
+SWALL 4950 2100 250 800
+SWALL 7000 1300 200 1600
+SWALL 0 2600 200 300
+# bedroom corners (curved) with their stubs and jambs
+CSWALL 10900 10550 850 300 17 73
+SWALL 11700 10600 300 300
+SWALL 11700 10400 150 200
+SWALL 11200 10200 800 200
+CSWALL 10900 2450 850 300 270 73
+SWALL 11700 2100 300 300
+SWALL 11700 2400 150 150
+SWALL 11200 2550 800 200
+# balcony curved wall (solid part, left)
+CSWALL 2600 2600 2400 200 180 48
+# balcony curved wall (thin part, right) - ends hidden inside the solid part and the column
+CWALL 2600 2600 2500 100 228 121
+# --- Stage 2: non-structural walls ---
+# store
+NWALL 0 8900 100 1950
+NWALL 100 9350 650 100
+# kitchen
+NWALL 1500 7600 100 3250
+NWALL 1600 7600 900 100
+NWALL 3950 11100 200 2400
+# bathrooms
+NWALL 3800 9500 100 1350
+NWALL 4650 11000 2350 100
+NWALL 5500 8800 100 2200
+NWALL 3800 8700 3200 100
+# bedrooms
+NWALL 7000 10100 100 750
+NWALL 7000 8700 100 750
+NWALL 8500 7700 2800 100
+NWALL 7000 4600 100 2100
+NWALL 7100 4600 4200 100
+NWALL 7000 2900 100 800
+# --- Stage 3: outer walls with windows, balcony door, steps ---
+# 1. main bedroom top: gable-end wall (outside wall, no window)
+GWALL 7200 11550 3700 150
+# 2. bedroom 3 bottom: gable-end wall (outside wall, no window)
+GWALL 7200 1300 3700 250
+# 3. right side: one wall + window per bedroom
+NWALL 11300 7750 150 2450
+SWIN 11300 7750 150 2450
+NWALL 11300 4650 150 3100
+SWIN 11300 4650 150 3100
+NWALL 11300 2750 150 1900
+SWIN 11300 2750 150 1900
+# 4. living room left: gable-end wall (outside wall, no window)
+GWALL 0 2900 150 3650
+# 4b. small window beside the entrance door (in the store/entrance left wall)
+SWIN 0 8900 100 450
+# 5. balcony: door track + two sliding panels + step
+EDGE 200 2700 4950 2700
+SLDOOR 1500 2700 1100 50
+SLDOOR 2600 2700 1050 50
+STEP 2600 3050 2600 2700 100 DROP
+# 6. strip beside the balcony: wall with window + ledge edge
+NWALL 5200 2650 1800 150
+SWIN 5200 2650 1800 150
+EDGE 5200 2100 7000 2100
+# 7. top-hung ventilation windows in the bath top wall
+THWIN 4900 11000 600 100
+THWIN 5600 11000 600 100
+THWIN 6200 11000 600 100
+# 8-10. other steps: the edge line where the floor drops + an arrow pointing at it
+EDGE 0 7900 0 8800
+# main entrance: an arrow (no text) pointing at the edge line
+ARROW 450 8350 0 8350
+EDGE 3800 7800 3800 8700
+STEP 4350 7950 3800 7950 100 DROP
+EDGE 7000 9450 7000 10100
+STEP 7700 9775 7000 9775 100 DROP
+# --- Stage 4: doors, kerb and kitchen casement windows ---
+# main entrance: 2-leaf gate opening outwards + main door opening inwards
+BOX 0 8700 200 50
+BOX 0 7900 200 50
+SDOOR 0 8700 375 270 -1
+SDOOR 0 7950 375 90 1
+SDOOR 0 8700 750 270 1
+# store
+BOX 750 9350 50 100
+BOX 1450 9350 50 100
+SDOOR 1450 9350 650 180 1
+# bath/WC 2 door (entered from the kitchen) with kerb across the doorway
+BOX 3800 8800 100 50
+BOX 3800 9450 100 50
+SDOOR 3900 8850 600 90 -1
+THRESH 3800 8850 100 600
+# bath/WC 1
+BOX 7000 9450 100 50
+BOX 7000 10050 100 50
+SDOOR 7000 9500 550 90 1
+# bedrooms: a small jamb box at each end of the doorway, door 800 wide between them
+BOX 7000 7800 100 50
+BOX 7000 8650 100 50
+SDOOR 7100 7850 800 90 -1
+BOX 7000 7550 100 50
+BOX 7000 6700 100 50
+SDOOR 7100 7550 800 270 1
+BOX 7000 4550 100 50
+BOX 7000 3700 100 50
+SDOOR 7100 4550 800 270 1
+# kitchen: 2 pairs of casement windows opening outwards
+CWIN 4150 13450 575 270 1
+CWIN 4150 12300 575 90 -1
+CWIN 4150 12250 550 270 1
+CWIN 4150 11150 550 90 -1
+# --- Stage 5: rooms, labels, dimensions ---
+# rooms: x y width height name colour (name "-" = no text: another part of a room)
+ROOM 150 2700 6850 4900 LIVING #FFF2CC
+ROOM 200 7600 1300 1750 - #FFF2CC
+ROOM 3800 7600 3200 1100 - #FFF2CC
+ROOM 1600 7700 2200 5800 KITCHEN #FCE4D6
+ROOM 1600 13500 1400 350 - #FCE4D6
+ROOM 100 9450 1300 1400 - #EDE4F3
+ROOM 3900 8800 1600 2200 - #D9F2EC
+ROOM 5600 8800 1400 2200 - #D9F2EC
+ROOM 7100 7800 4200 3750 MASTER #DDEBF7
+ROOM 7100 4700 4200 3000 BEDROOM_2 #DDEBF7
+ROOM 7100 1550 4200 3050 BEDROOM_3 #DDEBF7
+# labels: x y size text
+LABEL 3500 1000 10 BALCONY
+# balcony radius: a line from the centre of the curve to the curve, with an arrow head
+EDGE 2600 2600 1543 334
+EDGE 1543 334 1649 440
+EDGE 1543 334 1556 483
+LABEL 3000 1900 8 R2600
+# refuse chute: a leader line from the chute to its label
+EDGE 3700 14100 4900 14600
+LABEL 6100 14650 8 REFUSE_CHUTE
+# store, bath 2 and bath 1: labels placed by hand so they do not touch the walls or each other
+LABEL 750 10200 7 STORE
+LABEL 750 9850 7 1.8_m²
+LABEL 4500 10300 7 BATH_2
+LABEL 4500 9950 7 3.5_m²
+LABEL 6350 10300 7 BATH_1
+LABEL 6350 9950 7 3.1_m²
+# dimensions: DIM x1 y1 x2 y2 (straight across or straight up), as in the original drawing
+DIM 1600 15500 4100 15500
+DIM 4100 15500 5500 15500
+DIM 5500 15500 7000 15500
+DIM 7000 15500 12000 15500
+DIM 0 -1200 12000 -1200
+DIM 13500 0 13500 1300
+DIM 13500 1300 13500 4600
+DIM 13500 4600 13500 7700
+DIM 13500 7700 13500 11700
+DIM 13500 11700 13500 14000
+DIM 15250 1300 15250 14000

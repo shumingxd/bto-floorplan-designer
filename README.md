@@ -54,33 +54,6 @@ rounded bedroom corners — a feature the brief explicitly says isn't required.
 
 ![Help overlay](screenshots/help-overlay.png)
 
-## Why it's built this way
-
-A few of the choices here aren't the first thing most people would reach
-for on this brief, so it's worth saying why:
-
-- **The whole interface lives inside the Turtle canvas** — button panel,
-  legend, scale bar, popup inputs — instead of a separate console menu.
-  The module's grading rubric gives marks specifically for a user-friendly
-  interface, so the interaction model was built to go after that directly
-  rather than default to a text-menu loop.
-- **Values are entered in two steps** — click the plan to fix the position,
-  then type the rest (width, height, angle, swing...) into a `textinput()`
-  popup — rather than something fully mouse-driven like drag-to-size or
-  drag-to-move. A fully-dragged interface would have meant a lot more
-  interaction-handling code for marks that, past a point, stop adding much
-  to the score — so the click-then-type split was the deliberate stopping
-  point between "clearly better than typing raw coordinates" and "not worth
-  the extra build time."
-- **Curved walls (`CWALL`/`CSWALL`) aren't modelled on a specific real BTO
-  unit** — they were added as an extra feature beyond the brief's orthogonal
-  requirement, used in `plan2.txt` for the balcony arc and the two rounded
-  bedroom corners.
-- **Undo removes one item at a time, and there's no "move" tool** — moving
-  a feature means deleting it and placing it again. This is how the
-  interaction model turned out rather than a feature that was actively
-  decided against; it's listed under Limitations below.
-
 ## How it works
 
 **Three coordinate systems, one list of lists.** A plan is just a Python
@@ -148,8 +121,8 @@ colour and a name of `-` means "another piece of an already-named room"
 
 ## Strengths and limitations
 
-**Strengths:** one function per feature, a two-step click-then-type input
-flow aimed at the interface marks, automatic window fitting at any size, a
+**Strengths:** one function per feature, a click-then-type input flow that
+keeps typed values to a minimum, automatic window fitting at any size, a
 hand-editable data format, and input validation shared between loading and
 drawing so the program can't be crashed by bad input.
 
